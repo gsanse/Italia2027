@@ -4,14 +4,38 @@
   "description": "Status oficial das pendências; alterações publicadas no repositório GitHub.",
   "items": [
     {
+      "id": "p29",
+      "title": "Antes do embarque · Confirmar o seguro de viagem das quatro pessoas do primeiro grupo, incluindo as datas individuais de retorno, e salvar as apólices e o contato da assistência.",
+      "category": "Documentação",
+      "status": "pendente"
+    },
+    {
+      "id": "p30",
+      "title": "Antes do embarque · Conferir a documentação de viagem do menor que embarca com apenas um dos pais. Verificar a autorização no passaporte ou providenciar o documento necessário.",
+      "category": "Documentação",
+      "status": "pendente"
+    },
+    {
       "id": "p05",
-      "title": "07–08/01 · Definir veículo(s) ou transfer e espaço para as malas dos oito viajantes que seguem com Perla e Giovanni. O carro Ecovia já atende a Glaucio, Malu e Miguel.",
+      "title": "07–08/01 · Confirmar o terceiro carro ou transporte equivalente para o grupo de Giovanni. Gláucio e Perla têm duas reservas de cinco lugares para uma viagem de 11 pessoas. Conferir a distribuição das malas nos três veículos.",
       "category": "Transporte",
       "status": "pendente"
     },
     {
+      "id": "p11",
+      "title": "31/12 · Última Ceia em Milão. Ainda faltam 4 entradas para as 15h, segundo a família. O atendimento de grupos informou lotação em dezembro. Conferir os ingressos já obtidos e combinar uma alternativa para quem ficar sem entrada.",
+      "category": "Passeios",
+      "status": "andamento"
+    },
+    {
+      "id": "p19",
+      "title": "05/01 · Museus Vaticanos e Capela Sistina. Decidir como obter os ingressos para quem vai visitar. As 09h são uma meta. Não há reserva de horário confirmada.",
+      "category": "Passeios",
+      "status": "pendente"
+    },
+    {
       "id": "p04",
-      "title": "03–07/01 · Gioberti Art Hotel, Roma. Pedir confirmação escrita para Giovanni, Marina, Pedro e Arthur: os dois quartos registram apenas um adulto cada.",
+      "title": "03–07/01 · Gioberti Art Hotel, Roma. Pedir confirmação escrita para Giovanni, Marina, Pedro e Arthur. Os dois quartos registram apenas um adulto cada.",
       "category": "Hospedagem",
       "status": "pendente"
     },
@@ -22,14 +46,14 @@
       "status": "pendente"
     },
     {
-      "id": "p17",
-      "title": "07/01 · Confirmar com a La casa di Filomena o andar e o acesso ao quarto de Joaquim e Hilda. A indicação de escadas no comprovante é do quarto de Giovanni.",
+      "id": "p13",
+      "title": "09/01 · ibis Milano Malpensa. Ajustar de dois para quatro os hóspedes nos quartos de Giovanni, Marina, Pedro e Arthur. A reserva separada de Perla, Gabriel, Joaquim e Hilda já registra quatro adultos.",
       "category": "Hospedagem",
       "status": "pendente"
     },
     {
-      "id": "p13",
-      "title": "09/01 · ibis Milano Malpensa. Ajustar de dois para quatro os hóspedes nos quartos de Giovanni, Marina, Pedro e Arthur. A reserva separada de Perla, Gabriel, Joaquim e Hilda já registra quatro adultos.",
+      "id": "p17",
+      "title": "07/01 · Confirmar com a La casa di Filomena o andar e o acesso ao quarto de Joaquim e Hilda. A indicação de escadas no comprovante é do quarto de Giovanni.",
       "category": "Hospedagem",
       "status": "pendente"
     },
@@ -40,8 +64,8 @@
       "status": "pendente"
     },
     {
-      "id": "p01",
-      "title": "30/12 · Conexão em Recife. Conferir nas reservas LATAM/TAP se será preciso retirar as malas e despachá-las novamente antes do TP16 das 05h50.",
+      "id": "p16",
+      "title": "29/12 e 11/01 · Identificar os trechos domésticos de Marina entre Brasília e Recife nas reservas dela.",
       "category": "Transporte",
       "status": "pendente"
     },
@@ -52,8 +76,14 @@
       "status": "pendente"
     },
     {
-      "id": "p16",
-      "title": "29/12 e 11/01 · Identificar os trechos domésticos de Marina entre Brasília e Recife nas reservas dela.",
+      "id": "p01",
+      "title": "30/12 · Conexão em Recife. Conferir nas reservas LATAM/TAP se será preciso retirar as malas e despachá-las novamente antes do TP16 das 05h50.",
+      "category": "Transporte",
+      "status": "pendente"
+    },
+    {
+      "id": "p41",
+      "title": "25/12 · Conferir o transporte para Guarulhos, o horário de apresentação de cada voo, a documentação, as bagagens e as cópias dos bilhetes para uso sem internet.",
       "category": "Transporte",
       "status": "pendente"
     },
@@ -64,8 +94,110 @@
       "status": "pendente"
     },
     {
+      "id": "p24",
+      "title": "26/12 · Florença. Check-in online confirmado. Salvar as instruções de entrada em privado e separar €96 em espécie para a taxa municipal.",
+      "category": "Hospedagem",
+      "status": "pendente"
+    },
+    {
+      "id": "p42",
+      "title": "26–30/12 · Salvar os 12 ingressos de Florença para uso sem internet e os documentos para as tarifas de estudante, reduzida e gratuita.",
+      "category": "Documentação",
+      "status": "pendente"
+    },
+    {
+      "id": "p12",
+      "title": "28/12 · Conferir a emissão dos trens regionais para os quatro viajantes. Saídas previstas de Florença às 08h28, de Pisa San Rossore às 12h25 e de Lucca às 17h31.",
+      "category": "Transporte",
+      "status": "pendente"
+    },
+    {
+      "id": "p40",
+      "title": "28/12 · Pisa. A torre está prevista por fora. Para entrar na catedral, verificar o bilhete gratuito no local, conforme disponibilidade.",
+      "category": "Passeios",
+      "status": "pendente"
+    },
+    {
+      "id": "p28",
+      "title": "30/12 · Conferir capacidade, horário e reserva do guarda-volumes na estação Firenze SMN para o período das 10h15 às 19h30.",
+      "category": "Transporte",
+      "status": "pendente"
+    },
+    {
+      "id": "p33",
+      "title": "30/12 · Combinar o traslado de Malpensa ao Just Hotel para os nove viajantes e avisar o hotel da chegada após a meia-noite. O grupo de Florença chega de trem às 22h51.",
+      "category": "Transporte",
+      "status": "pendente"
+    },
+    {
       "id": "p18",
       "title": "02/01 · Turim. Conferir apenas os bilhetes de Perla, Gabriel e Lucas. Os quatro Frecciarossa e os seis Italo de cada sentido já estão documentados.",
+      "category": "Transporte",
+      "status": "pendente"
+    },
+    {
+      "id": "p31",
+      "title": "02/01 · Musei Reali às 13h. Para o primeiro grupo, há três entradas emitidas. Retirar a entrada gratuita de Miguel com o documento original. Reunir os comprovantes dos demais grupos.",
+      "category": "Passeios",
+      "status": "pendente"
+    },
+    {
+      "id": "p39",
+      "title": "03/01 · Combinar a saída de Nanda para Malpensa antes do voo das 12h10, separadamente da ida do grupo à estação de trem.",
+      "category": "Transporte",
+      "status": "pendente"
+    },
+    {
+      "id": "p22",
+      "title": "03 e 04/01 · Se a família mantiver os jantares do roteiro de Lucas, verificar reservas no Mariuccia e na Osteria da Fortunata, respectivamente.",
+      "category": "Passeios",
+      "status": "pendente"
+    },
+    {
+      "id": "p32",
+      "title": "06/01 · Coliseu. Levar os documentos de todos e conferir a elegibilidade para as duas tarifas reduzidas e as duas gratuidades. Os 12 ingressos já foram emitidos.",
+      "category": "Documentação",
+      "status": "pendente"
+    },
+    {
+      "id": "p09",
+      "title": "07/01 · Conferir documentos, cobertura, caução e cartão físico de cada motorista. A Ecovia prevê €950 de caução na reserva de Gláucio. Conferir as condições dos demais contratos.",
+      "category": "Documentação",
+      "status": "pendente"
+    },
+    {
+      "id": "p25",
+      "category": "Hospedagem",
+      "title": "07/01 · La casa di Filomena. Avisar a hora de chegada e conferir o pré-pagamento por transferência indicado no voucher de Gláucio.",
+      "status": "pendente"
+    },
+    {
+      "id": "p37",
+      "title": "07/01 · Levar o roteiro impresso em uma folha A4 para a entrevista em Camerota e preparar câmera, bateria e espaço para gravar o depoimento em vídeo.",
+      "category": "Passeios",
+      "status": "pendente"
+    },
+    {
+      "id": "p38",
+      "title": "08/01 · Rever o trajeto antes de sair de Marina di Camerota. Priorizar a devolução dos carros às 18h e o check-in em Nápoles. Encurtar ou dispensar o desvio pela costa se necessário.",
+      "category": "Transporte",
+      "status": "pendente"
+    },
+    {
+      "id": "p07",
+      "title": "08/01 · Combinar a chegada aos dois hotéis de Nápoles. Para Gláucio, Malu e Miguel, a devolução do carro é até 18h e o check-in do B&B I 4 Elementi termina às 19h. O B&B pede aviso antecipado do horário de chegada.",
+      "category": "Hospedagem",
+      "status": "pendente"
+    },
+    {
+      "id": "p14",
+      "title": "08/01 · Napolit’amo Hotel Medina, Nápoles. Confirmar nomes e camas nos dois quartos em nome de Giovanni. A hospedagem dos onze viajantes na cidade já está identificada.",
+      "category": "Hospedagem",
+      "status": "pendente"
+    },
+    {
+      "id": "p34",
+      "title": "09/01 · O trem chega a Milano Centrale às 22h01. Combinar o deslocamento para Linate (3) e para o ibis em Cardano al Campo (8). Avisar as duas hospedagens da chegada tardia.",
       "category": "Transporte",
       "status": "pendente"
     },
@@ -76,51 +208,9 @@
       "status": "pendente"
     },
     {
-      "id": "p12",
-      "title": "28/12 · Conferir a emissão dos trens regionais para os quatro viajantes. Saídas previstas de Florença às 08h28, de Pisa San Rossore às 12h25 e de Lucca às 17h31.",
-      "category": "Transporte",
-      "status": "pendente"
-    },
-    {
-      "id": "p14",
-      "title": "08/01 · Napolit’amo Hotel Medina, Nápoles. Confirmar nomes e camas nos dois quartos em nome de Giovanni. A hospedagem dos onze viajantes na cidade já está identificada.",
-      "category": "Hospedagem",
-      "status": "pendente"
-    },
-    {
-      "id": "p07",
-      "title": "08/01 · Combinar a chegada aos dois hotéis de Nápoles. Para Glaucio, Malu e Miguel, a devolução do carro é até 18h e o check-in do B&B I 4 Elementi termina às 19h. O B&B pede aviso antecipado do horário de chegada.",
-      "category": "Hospedagem",
-      "status": "pendente"
-    },
-    {
-      "id": "p09",
-      "title": "07/01 · Glaucio: conferir documentos e cobertura da locação e levar cartão de crédito próprio com limite para a caução de € 950 indicada pela Ecovia.",
+      "id": "p23",
       "category": "Documentação",
-      "status": "pendente"
-    },
-    {
-      "id": "p10",
-      "title": "30/12 · Galleria dell’Accademia às 13h45. Quatro ingressos confirmados para ver o David de Michelangelo.",
-      "category": "Passeios",
-      "status": "resolvido"
-    },
-    {
-      "id": "p11",
-      "title": "31/12 · Confirmar ingresso para a Última Ceia em Milão. O roteiro prevê visita às 15h e chegada às 14h30.",
-      "category": "Passeios",
-      "status": "pendente"
-    },
-    {
-      "id": "p19",
-      "title": "05/01 · Definir compra antecipada ou presencial nos Museus Vaticanos; entrada às 09h ainda não garantida.",
-      "category": "Passeios",
-      "status": "pendente"
-    },
-    {
-      "id": "p20",
-      "title": "06/01 · 12 ingressos nominais do Coliseu confirmados para 09h15.",
-      "category": "Passeios",
+      "title": "Gláucio, Perla e Giovanni já receberam suas PIDs.",
       "status": "resolvido"
     },
     {
@@ -130,46 +220,40 @@
       "status": "resolvido"
     },
     {
-      "id": "p22",
-      "title": "03 e 04/01 · Se a família mantiver os jantares do roteiro de Lucas, verificar reservas no Mariuccia e na Osteria da Fortunata, respectivamente.",
-      "category": "Passeios",
-      "status": "pendente"
-    },
-    {
-      "id": "p23",
-      "category": "Documentação",
-      "title": "Glaucio, Perla e Giovanni já receberam suas PIDs.",
-      "status": "resolvido"
-    },
-    {
-      "id": "p24",
-      "category": "Hospedagem",
-      "title": "26/12 · Check-in online confirmado. Salvar as instruções de entrada em privado e separar €96 em espécie para a taxa municipal.",
-      "status": "pendente"
-    },
-    {
-      "id": "p25",
-      "category": "Hospedagem",
-      "title": "07/01 · La casa di Filomena: avisar a hora de chegada e conferir o pré-pagamento por transferência indicado no voucher de Glaucio.",
-      "status": "pendente"
-    },
-    {
-      "id": "p26",
-      "category": "Transporte",
-      "title": "03/01 · Localizar os comprovantes de Perla, Gabriel e Lucas para Milão–Roma. Há bilhetes nominais conferidos para os outros nove viajantes.",
-      "status": "pendente"
-    },
-    {
       "id": "p27",
       "title": "30/12 · Museu Interativo Leonardo da Vinci às 11h. Quatro ingressos confirmados. Levar carteira de estudante válida para a tarifa estudantil.",
       "category": "Passeios",
       "status": "resolvido"
     },
     {
-      "id": "p28",
-      "title": "30/12 · Confirmar a quantidade de malas e a disponibilidade do guarda-volumes na estação Firenze SMN.",
+      "id": "p10",
+      "title": "30/12 · Galleria dell’Accademia às 13h45. Quatro ingressos confirmados para ver o David de Michelangelo.",
+      "category": "Passeios",
+      "status": "resolvido"
+    },
+    {
+      "id": "p26",
+      "title": "03/01 · Milão → Roma. 12 bilhetes conferidos no Frecciarossa 9631, das 12h59 às 16h14, incluindo Perla, Gabriel e Lucas.",
       "category": "Transporte",
-      "status": "pendente"
+      "status": "resolvido"
+    },
+    {
+      "id": "p36",
+      "title": "03–07/01 · Gioberti Art Hotel. O quarto de Gláucio, Malu e Miguel está confirmado para três hóspedes, com pedido de camas aprovado. A reserva anterior foi cancelada.",
+      "category": "Hospedagem",
+      "status": "resolvido"
+    },
+    {
+      "id": "p20",
+      "title": "06/01 · 12 ingressos nominais do Coliseu confirmados para 09h15.",
+      "category": "Passeios",
+      "status": "resolvido"
+    },
+    {
+      "id": "p35",
+      "title": "07/01 · Gláucio e Perla têm reservas Ecovia para retirada às 10h em Napoli Centrale e devolução em 08/01 às 18h na região da estação.",
+      "category": "Transporte",
+      "status": "resolvido"
     }
   ]
 }
