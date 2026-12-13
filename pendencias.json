@@ -77,7 +77,7 @@
     },
     {
       "id": "p12",
-      "title": "28/12 · Emitir os trens regionais para Pisa, Lucca e Florença às 08h28, 12h25 e 17h31.",
+      "title": "28/12 · Conferir a emissão dos trens regionais para os quatro viajantes. Saídas previstas de Florença às 08h28, de Pisa San Rossore às 12h25 e de Lucca às 17h31.",
       "category": "Transporte",
       "status": "pendente"
     },
@@ -101,9 +101,9 @@
     },
     {
       "id": "p10",
-      "title": "30/12 · Comprar quatro ingressos para a Accademia às 13h30.",
+      "title": "30/12 · Galleria dell’Accademia às 13h45. Quatro ingressos confirmados para ver o David de Michelangelo.",
       "category": "Passeios",
-      "status": "pendente"
+      "status": "resolvido"
     },
     {
       "id": "p11",
@@ -113,21 +113,21 @@
     },
     {
       "id": "p19",
-      "title": "05/01 · Reservar ou confirmar a entrada das 09h nos Museus Vaticanos.",
+      "title": "05/01 · Definir compra antecipada ou presencial nos Museus Vaticanos; entrada às 09h ainda não garantida.",
       "category": "Passeios",
       "status": "pendente"
     },
     {
       "id": "p20",
-      "title": "06/01 · Reservar ou confirmar ingresso matinal para o Coliseu.",
+      "title": "06/01 · 12 ingressos nominais do Coliseu confirmados para 09h15.",
       "category": "Passeios",
-      "status": "pendente"
+      "status": "resolvido"
     },
     {
       "id": "p21",
-      "title": "29/12 · Comprar quatro ingressos para a Uffizi às 16h15.",
+      "title": "29/12 · Galleria degli Uffizi às 16h15. Quatro ingressos confirmados.",
       "category": "Passeios",
-      "status": "pendente"
+      "status": "resolvido"
     },
     {
       "id": "p22",
@@ -138,8 +138,8 @@
     {
       "id": "p23",
       "category": "Documentação",
-      "title": "Glaucio, Perla e Giovanni já solicitaram a PID. Confirmar o recebimento das três permissões antes da viagem.",
-      "status": "pendente"
+      "title": "Glaucio, Perla e Giovanni já receberam suas PIDs.",
+      "status": "resolvido"
     },
     {
       "id": "p24",
@@ -161,9 +161,9 @@
     },
     {
       "id": "p27",
-      "title": "30/12 · Comprar quatro ingressos para o Museu Interativo Leonardo da Vinci às 11h. Conferir o comprovante estudantil para a tarifa reduzida.",
+      "title": "30/12 · Museu Interativo Leonardo da Vinci às 11h. Quatro ingressos confirmados. Levar carteira de estudante válida para a tarifa estudantil.",
       "category": "Passeios",
-      "status": "pendente"
+      "status": "resolvido"
     },
     {
       "id": "p28",
