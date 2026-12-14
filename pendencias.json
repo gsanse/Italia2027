@@ -179,13 +179,13 @@
     },
     {
       "id": "p38",
-      "title": "08/01 · Avaliar o trânsito na saída de Marina di Camerota. Voltar diretamente a Nápoles se o desvio pela Costa Amalfitana comprometer a chegada prevista às 17h. Perla e Giovanni devem devolver os carros até 18h em Napoli Centrale.",
+      "title": "08/01 · Avaliar o trânsito na saída de Marina di Camerota. Voltar diretamente a Nápoles se o desvio pela Costa Amalfitana comprometer a chegada prevista às 17h. Os três motoristas devem devolver os carros até 18h em Napoli Centrale.",
       "category": "Transporte",
       "status": "pendente"
     },
     {
       "id": "p07",
-      "title": "08/01 · Avisar os dois hotéis do horário de chegada. O B&B I 4 Elementi recebe até 19h. Planejar o estacionamento do carro de Gláucio durante a noite, o check-out antecipado e a ida ao aeroporto para a devolução até 10h de 09/01.",
+      "title": "08/01 · Avisar os dois hotéis do horário de chegada. O B&B I 4 Elementi recebe até 19h. Combinar o deslocamento da estação aos hotéis após a entrega dos três veículos.",
       "category": "Hospedagem",
       "status": "pendente"
     },
@@ -257,7 +257,7 @@
     },
     {
       "id": "p35",
-      "title": "Devoluções definidas pela família em 14/12. Perla e Giovanni em 08/01 até 18h em Napoli Centrale. Gláucio em 09/01 até 10h no aeroporto de Nápoles.",
+      "title": "Devoluções definidas pela família em 14/12. Gláucio, Perla e Giovanni devolvem os três carros em 08/01 às 18h em Napoli Centrale / Garibaldi.",
       "category": "Transporte",
       "status": "resolvido"
     }
