@@ -1,6 +1,6 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-13",
+  "updatedAt": "2026-12-14",
   "description": "Status oficial das pendências; alterações publicadas no repositório GitHub.",
   "items": [
     {
@@ -16,8 +16,8 @@
       "status": "pendente"
     },
     {
-      "id": "p05",
-      "title": "07–08/01 · Confirmar o terceiro carro ou transporte equivalente para o grupo de Giovanni. Gláucio e Perla têm duas reservas de cinco lugares para uma viagem de 11 pessoas. Conferir a distribuição das malas nos três veículos.",
+      "id": "p43",
+      "title": "07/01 · Verificar a capacidade dos três porta-malas e distribuir as malas dos 11 viajantes. Priorizar bolsas compactas para o pernoite em Marina di Camerota.",
       "category": "Transporte",
       "status": "pendente"
     },
@@ -29,7 +29,7 @@
     },
     {
       "id": "p19",
-      "title": "05/01 · Museus Vaticanos e Capela Sistina. Decidir como obter os ingressos para quem vai visitar. As 09h são uma meta. Não há reserva de horário confirmada.",
+      "title": "05/01 · Museus Vaticanos e Capela Sistina para 12 pessoas. Sem reserva confirmada. Verificar o percurso acessível antes de escolher a modalidade. As 09h são uma preferência.",
       "category": "Passeios",
       "status": "pendente"
     },
@@ -161,7 +161,7 @@
     },
     {
       "id": "p09",
-      "title": "07/01 · Conferir documentos, cobertura, caução e cartão físico de cada motorista. A Ecovia prevê €950 de caução na reserva de Gláucio. Conferir as condições dos demais contratos.",
+      "title": "07/01 · Conferir os seguros de cada contrato Ecovia, incluindo coberturas, franquias e exclusões. Verificar caução, cartão físico e documentos de cada motorista.",
       "category": "Documentação",
       "status": "pendente"
     },
@@ -179,13 +179,13 @@
     },
     {
       "id": "p38",
-      "title": "08/01 · Rever o trajeto antes de sair de Marina di Camerota. Priorizar a devolução dos carros às 18h e o check-in em Nápoles. Encurtar ou dispensar o desvio pela costa se necessário.",
+      "title": "08/01 · Avaliar o trânsito na saída de Marina di Camerota. Voltar diretamente a Nápoles se o desvio pela Costa Amalfitana comprometer a chegada prevista às 17h. Perla e Giovanni devem devolver os carros até 18h em Napoli Centrale.",
       "category": "Transporte",
       "status": "pendente"
     },
     {
       "id": "p07",
-      "title": "08/01 · Combinar a chegada aos dois hotéis de Nápoles. Para Gláucio, Malu e Miguel, a devolução do carro é até 18h e o check-in do B&B I 4 Elementi termina às 19h. O B&B pede aviso antecipado do horário de chegada.",
+      "title": "08/01 · Avisar os dois hotéis do horário de chegada. O B&B I 4 Elementi recebe até 19h. Planejar o estacionamento do carro de Gláucio durante a noite, o check-out antecipado e a ida ao aeroporto para a devolução até 10h de 09/01.",
       "category": "Hospedagem",
       "status": "pendente"
     },
@@ -208,9 +208,15 @@
       "status": "pendente"
     },
     {
+      "id": "p05",
+      "title": "Reservas de veículos concluídas (3/3). Gláucio, Perla e Giovanni têm reservas distintas na Ecovia para 07/01 às 10h em Napoli Centrale.",
+      "category": "Transporte",
+      "status": "resolvido"
+    },
+    {
       "id": "p23",
       "category": "Documentação",
-      "title": "Gláucio, Perla e Giovanni já receberam suas PIDs.",
+      "title": "PIDs recebidas pelos três motoristas (3/3) · Gláucio, Perla e Giovanni.",
       "status": "resolvido"
     },
     {
@@ -251,7 +257,7 @@
     },
     {
       "id": "p35",
-      "title": "07/01 · Gláucio e Perla têm reservas Ecovia para retirada às 10h em Napoli Centrale e devolução em 08/01 às 18h na região da estação.",
+      "title": "Devoluções definidas pela família em 14/12. Perla e Giovanni em 08/01 até 18h em Napoli Centrale. Gláucio em 09/01 até 10h no aeroporto de Nápoles.",
       "category": "Transporte",
       "status": "resolvido"
     }
