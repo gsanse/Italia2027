@@ -1,19 +1,25 @@
 {
   "version": 1,
-  "updatedAt": "2026-12-14",
+  "updatedAt": "2026-12-23",
   "description": "Status oficial das pendências; alterações publicadas no repositório GitHub.",
   "items": [
     {
       "id": "p29",
-      "title": "Antes do embarque · Confirmar o seguro de viagem das quatro pessoas do primeiro grupo, incluindo as datas individuais de retorno, e salvar as apólices e o contato da assistência.",
+      "title": "Antes do embarque · Seguro viagem do primeiro núcleo: os quatro bilhetes/certificados Visa/AIG foram emitidos. Falta concluir a validação documental da elegibilidade e conferir a vigência e a cobertura para as datas individuais de retorno; salvar os certificados e o contato da assistência.",
       "category": "Documentação",
-      "status": "pendente"
+      "status": "andamento"
+    },
+    {
+      "id": "p44",
+      "title": "Antes do embarque · Testar a conectividade internacional do primeiro núcleo: GigSky adquirido para Gláucio; Nanda, Malu e Miguel têm plano Vivo com roaming de internet. Conferir cobertura, ativação e funcionamento de cada aparelho.",
+      "category": "Documentação",
+      "status": "andamento"
     },
     {
       "id": "p30",
-      "title": "Antes do embarque · Conferir a documentação de viagem do menor que embarca com apenas um dos pais. Verificar a autorização no passaporte ou providenciar o documento necessário.",
+      "title": "Autorização internacional de viagem de Miguel emitida em 22/12/2026. Separar o documento junto ao passaporte para a viagem.",
       "category": "Documentação",
-      "status": "pendente"
+      "status": "resolvido"
     },
     {
       "id": "p43",
@@ -23,7 +29,7 @@
     },
     {
       "id": "p11",
-      "title": "31/12 · Última Ceia em Milão. Ainda faltam 4 entradas para as 15h, segundo a família. O atendimento de grupos informou lotação em dezembro. Conferir os ingressos já obtidos e combinar uma alternativa para quem ficar sem entrada.",
+      "title": "31/12 · Última Ceia em Milão. Ainda faltam 4 entradas. Horário desejado no roteiro: 15h; tentativa recente para 15h15 não foi confirmada. Conferir os bilhetes já obtidos e combinar alternativa para quem ficar sem entrada.",
       "category": "Passeios",
       "status": "andamento"
     },
@@ -83,7 +89,7 @@
     },
     {
       "id": "p41",
-      "title": "25/12 · Conferir o transporte para Guarulhos, o horário de apresentação de cada voo, a documentação, as bagagens e as cópias dos bilhetes para uso sem internet.",
+      "title": "25/12 · Revisão final antes de sair: conferir transporte para Guarulhos, horários de apresentação, passaportes, autorização de viagem já emitida (levar via física e verificar formalidades aplicáveis), bagagens e cópias dos bilhetes para uso sem internet.",
       "category": "Transporte",
       "status": "pendente"
     },
@@ -95,13 +101,13 @@
     },
     {
       "id": "p24",
-      "title": "26/12 · Florença. Check-in online confirmado. Salvar as instruções de entrada em privado e separar €96 em espécie para a taxa municipal.",
+      "title": "26/12 · Florença: hospedagem reconfirmada em 22/12, check-in online confirmado. Salvar as instruções de entrada em privado e separar €96 em espécie para a taxa municipal.",
       "category": "Hospedagem",
       "status": "pendente"
     },
     {
       "id": "p42",
-      "title": "26–30/12 · Salvar os 12 ingressos de Florença para uso sem internet e os documentos para as tarifas de estudante, reduzida e gratuita.",
+      "title": "26–30/12 · Os 12 ingressos de Florença já foram emitidos. Conferir se todos estão salvos para uso sem internet e levar os documentos para as tarifas de estudante, reduzida e gratuita.",
       "category": "Documentação",
       "status": "pendente"
     },
@@ -259,6 +265,12 @@
       "id": "p35",
       "title": "Devoluções definidas pela família em 14/12. Gláucio, Perla e Giovanni devolvem os três carros em 08/01 às 18h em Napoli Centrale / Garibaldi.",
       "category": "Transporte",
+      "status": "resolvido"
+    },
+    {
+      "id": "p45",
+      "title": "22/12 · Planos de internet do primeiro núcleo definidos: GigSky adquirido e plano Vivo com roaming informado. A ativação e a cobertura serão conferidas antes do embarque.",
+      "category": "Documentação",
       "status": "resolvido"
     }
   ]
