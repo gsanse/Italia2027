@@ -12,7 +12,7 @@ export function videoLibrary(sb){
   }
   active.clear();
  }
- function attach(parent,post){
+ function attach(parent,post,canDownload=true){
   if(!post.video_path)return;
   const wrap=document.createElement('div'),open=document.createElement('button');
   wrap.style.cssText='margin:14px 0;max-width:100%;overflow-wrap:anywhere';
@@ -30,10 +30,11 @@ export function videoLibrary(sb){
     player.style.cssText='display:block;width:100%;max-height:65vh;background:#14241e;border-radius:12px;margin-bottom:8px';
     player.setAttribute('aria-label','Vídeo de '+post.author_name+' em '+post.city);
     player.onerror=()=>{
-     if(active.has(player))player.replaceWith(document.createTextNode('Formato incompatível com este aparelho. Baixe o vídeo para abrir em outro aplicativo. '));
+     if(active.has(player))player.replaceWith(document.createTextNode('Formato incompatível com este aparelho.'+(canDownload?' Baixe para abrir em outro aplicativo. ':'')));
     };
     player.src=url;link.href=url;link.download='Italia-'+post.trip_date+'-'+post.id+'.'+post.video_path.split('.').pop();
-    link.textContent='Baixar vídeo';wrap.replaceChildren(player,link);
+    link.textContent='Baixar vídeo';if(canDownload)wrap.replaceChildren(player,link);
+    else{player.setAttribute('controlsList','nodownload');wrap.replaceChildren(player);}
     player.play().catch(()=>{});
    }catch{open.disabled=false;open.textContent='Tentar abrir o vídeo novamente';}
   };
