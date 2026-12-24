@@ -37,7 +37,7 @@
 <div id="diary-request" class="diary-panel" hidden><h3>Solicitar acesso</h3><p>E-mail validado: <strong id="diary-request-email"></strong></p><p id="diary-request-state"></p><form id="diary-request-form" hidden><label for="diary-request-name">Seu nome</label><input id="diary-request-name" autocomplete="name" minlength="2" maxlength="100" required><button type="submit">Solicitar aprovação de Gláucio</button></form><button type="button" id="diary-request-refresh" class="diary-secondary">Verificar aprovação</button><button type="button" id="diary-request-logout" class="diary-secondary">Sair</button></div><p role="status" aria-live="polite">Inicializando acesso seguro…</p>
 <div id="diary-private" hidden><div class="diary-panel"><p>Olá, <strong id="diary-name"></strong>!</p><button type="button" id="diary-logout" class="diary-secondary">Sair do diário</button></div>
 <section id="diary-admin" class="diary-panel" hidden aria-labelledby="diary-admin-title"><h3 id="diary-admin-title">Administração de acessos</h3><p>Confira o nome e o e-mail antes de autorizar alguém. Apenas membros aprovados podem ver e publicar memórias.</p><button type="button" id="diary-admin-refresh" class="diary-secondary">Atualizar solicitações</button><div id="diary-admin-list"></div></section><div class="diary-panel"><h3>Compartilhar uma memória</h3><form id="diary-publish"><div class="diary-fields"><div><label for="diary-date">Data da memória</label><input id="diary-date" type="date" required></div><div><label for="diary-city">Cidade</label><input id="diary-city" type="text" maxlength="100" required placeholder="Ex.: Camerota"></div></div><label for="diary-story">Relato ou legenda</label><textarea id="diary-story" maxlength="12000" placeholder="Conte um pouco sobre esse momento…"></textarea><label for="diary-files">Selecionar fotos (até 20)</label><input id="diary-files" type="file" accept="image/*" multiple><p>As imagens serão comprimidas automaticamente. JPEG e PNG são recomendados.</p><button type="submit">Publicar memória</button></form></div>
-<div><h3>Galeria de memórias</h3><button type="button" id="diary-refresh" class="diary-secondary">Atualizar galeria</button><div id="diary-gallery"></div></div></div>
+<div><h3>Galeria de memórias</h3><button type="button" id="diary-refresh" class="diary-secondary">Atualizar galeria</button><details id="diary-trash" class="diary-panel" hidden><summary id="trash-title" style="cursor:pointer;font-weight:700">Lixeira</summary><div id="trash-list"></div></details><div id="diary-gallery"></div></div></div>
 <dialog id="diary-full" aria-label="Visualização ampliada"><button type="button" id="diary-full-close">Fechar foto</button><img alt=""></dialog>
 </section>
 <noscript><p>Ative JavaScript para usar o diário.</p></noscript></main><footer>13 viajantes · 3 gerações · Uma história de família</footer><script type="module">(async()=>{try{const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm');
@@ -54,14 +54,52 @@ const ADMIN_ID='36139854-ccc3-4e94-961b-0808502bf314';
 const states={pending:'Aguardando aprovação',approved:'Aprovado',rejected:'Recusado',revoked:'Acesso revogado'};
 let member=null,user=null,urls=[],generation=0,busy=false,authGeneration=0,adminGeneration=0,accessCheck=false;
 function clearPhotos(){generation++;for(const u of urls)URL.revokeObjectURL(u);urls=[];$('#diary-gallery').replaceChildren();const d=$('#diary-full');if(d.open)d.close();d.querySelector('img').removeAttribute('src');}
-function hidePrivate(){member=null;user=null;clearPhotos();adminGeneration++;$('#diary-admin').hidden=true;$('#diary-admin-list').replaceChildren();$('#diary-request').hidden=true;$('#diary-request-form').hidden=true;$('#diary-request-form').reset();$('#diary-request-email').textContent='';$('#diary-request-state').textContent='';$('#diary-private').hidden=true;$('#diary-login').hidden=false;$('#diary-publish').reset();}
+function hidePrivate(){$("#diary-trash").hidden=true;$("#trash-list").replaceChildren();member=null;user=null;clearPhotos();adminGeneration++;$('#diary-admin').hidden=true;$('#diary-admin-list').replaceChildren();$('#diary-request').hidden=true;$('#diary-request-form').hidden=true;$('#diary-request-form').reset();$('#diary-request-email').textContent='';$('#diary-request-state').textContent='';$('#diary-private').hidden=true;$('#diary-login').hidden=false;$('#diary-publish').reset();}
 function localDate(){return new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());}
 function setDate(){const p=new Intl.DateTimeFormat('en',{timeZone:'Europe/Rome',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const v=t=>p.find(x=>x.type===t).value;$('#diary-date').value=v('year')+'-'+v('month')+'-'+v('day');}
-async function refresh(){const seq=++generation;for(const u of urls)URL.revokeObjectURL(u);urls=[];const gallery=$('#diary-gallery');gallery.replaceChildren(element('p','Carregando memórias…'));try{
+async function loadTrash(seq){
+ const panel=$('#diary-trash'),list=$('#trash-list');panel.hidden=true;list.replaceChildren();
+ if(!user||!member)return;
+ try{
+  let q=sb.from('diary_trash').select('post_id,removed_by,removed_at').order('removed_at',{ascending:false});
+  if(user.id!==ADMIN_ID)q=q.eq('removed_by',user.id);
+  const entries=check(await q);
+  if(seq!==generation||!member)return;
+  panel.hidden=!entries.length;
+  $('#trash-title').textContent='Lixeira ('+entries.length+')';
+  for(const entry of entries){
+   const item=element('div',undefined,'diary-request-card');
+   const when=new Date(entry.removed_at).toLocaleString('pt-BR');
+   item.append(element('p','Excluída em '+when));
+   const restore=button('Restaurar publicação',async()=>{
+    if(busy||!confirm('Restaurar a publicação excluída em '+when+' no diário e no álbum da família?'))return;
+    busy=true;restore.disabled=true;
+    try{
+     check(await sb.from('diary_trash').delete().eq('post_id',entry.post_id).select('post_id').single());
+     status('Publicação restaurada.');await refresh();
+    }catch{restore.textContent='Falha ao restaurar. Tentar novamente';restore.disabled=false;}
+    finally{busy=false;}
+   },true);item.append(restore);list.append(item);
+  }
+ }catch{if(seq===generation){panel.hidden=false;$('#trash-title').textContent='Lixeira';list.append(element('p','Atualize a galeria para consultar a lixeira.'));}}
+}
+async function refresh(){const seq=++generation;void loadTrash(seq);for(const u of urls)URL.revokeObjectURL(u);urls=[];const gallery=$('#diary-gallery');gallery.replaceChildren(element('p','Carregando memórias…'));try{
 const posts=check(await sb.from('diary_posts').select('id,author_id,author_name,city,trip_date,story,photos,created_at').order('trip_date',{ascending:false}).order('created_at',{ascending:false}).limit(100));
 if(seq!==generation)return;gallery.replaceChildren();if(!posts.length)gallery.append(element('p','Ainda não há memórias. Seja o primeiro a publicar!'));
 for(const post of posts){if(seq!==generation)return;const card=element('article',undefined,'diary-panel');const date=new Date(post.trip_date+'T12:00:00Z').toLocaleDateString('pt-BR',{timeZone:'UTC'});card.append(element('h3',post.city+' · '+date),element('p','Por '+post.author_name));if(post.story)card.append(element('p',post.story,'diary-story'));const grid=element('div',undefined,'diary-grid');card.append(grid);gallery.append(card);
-if(user&&post.author_id===user.id)card.append(button('Excluir minha publicação',async()=>{if(busy||!confirm('Excluir esta publicação e suas fotos?'))return;busy=true;try{status('Excluindo…');if(post.photos.length)check(await bucket.remove(post.photos));check(await sb.from('diary_posts').delete().eq('id',post.id).select('id').single());status('Publicação excluída.');await refresh();}catch(e){status('Não foi possível concluir a exclusão. Tente novamente.');}finally{busy=false;}},true));
+if(user&&(post.author_id===user.id||user.id===ADMIN_ID)){
+ const own=post.author_id===user.id;
+ const remove=button(own?'Excluir minha publicação':'Excluir publicação',async()=>{
+  if(busy||!confirm('Mover para a lixeira a publicação de '+post.author_name+' em '+post.city+' ('+date+')? O relato e as fotos sairão do diário e do álbum. É possível restaurar depois.'))return;
+  busy=true;remove.disabled=true;
+  try{
+   check(await sb.from('diary_trash').insert({post_id:post.id,author_id:post.author_id}).select('post_id').single());
+   status('Publicação movida para a lixeira.');await refresh();
+  }catch{remove.disabled=false;remove.textContent='Verifique a galeria e tente novamente';status('Não foi possível confirmar a exclusão. Atualize a galeria.');}
+  finally{busy=false;}
+ },true);
+ remove.style.color='#943522';remove.style.borderColor='#943522';card.append(remove);
+}
 for(const path of post.photos){if(seq!==generation)return;const fig=element('figure',undefined,'diary-photo');const placeholder=element('p','Carregando foto…');fig.append(placeholder);grid.append(fig);try{const blob=check(await bucket.download(path));if(seq!==generation)return;const url=URL.createObjectURL(blob);urls.push(url);const img=element('img');img.src=url;img.alt='Foto de '+post.city+' por '+post.author_name;img.loading='lazy';const open=button('Ampliar',()=>{const d=$('#diary-full');d.querySelector('img').src=url;d.querySelector('img').alt=img.alt;d.showModal();});open.setAttribute('aria-label','Ampliar '+img.alt);open.replaceChildren(img);const dl=button('Baixar foto',()=>{const a=element('a');a.href=url;a.download='Italia-'+post.trip_date+'-'+path.split('/').pop();a.click();},true);fig.replaceChildren(open,dl);}catch{placeholder.textContent='Foto indisponível.';}}
 }
 }catch(e){if(seq===generation)gallery.replaceChildren(element('p','Não foi possível carregar as memórias. Use Atualizar.'));}}
