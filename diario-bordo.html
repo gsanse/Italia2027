@@ -36,15 +36,15 @@
 <section id="diario-bordo" data-theme="classic" aria-labelledby="diary-title">
 <h2 id="diary-title">Nossas memórias</h2>
 <p>Uma coleção de memórias da nossa família, com acesso exclusivo aos viajantes autorizados.</p>
-<div class="diary-panel" id="diary-login" hidden><h3>Entrar no diário</h3><p>Informe seu e-mail. Use sempre o mesmo ícone para voltar. Para manter o acesso, feche a tela sem tocar em “Sair do diário”. Se for seu primeiro acesso, você poderá pedir autorização depois de validar o código.</p><form id="diary-email-form"><fieldset disabled style="border:0;padding:0;margin:0;min-width:0"><label for="diary-email">Seu e-mail</label><input id="diary-email" type="email" autocomplete="email" required placeholder="voce@exemplo.com"><button type="submit">Receber código por e-mail</button></fieldset></form>
+<div class="diary-panel" id="diary-login" hidden><h3>Entrar no diário</h3><p>Viajantes e convidados entram por aqui. Após a aprovação de Gláucio, convidados podem ver o Álbum Vivo, curtir e comentar. Seu nome e suas interações ficam visíveis a todos os participantes aprovados.</p><p>Informe seu e-mail. Use sempre o mesmo ícone para voltar. Para manter o acesso, feche a tela sem tocar em “Sair do diário”. Se for seu primeiro acesso, você poderá pedir autorização depois de validar o código.</p><form id="diary-email-form"><fieldset disabled style="border:0;padding:0;margin:0;min-width:0"><label for="diary-email">Seu e-mail</label><input id="diary-email" type="email" autocomplete="email" required placeholder="voce@exemplo.com"><button type="submit">Receber código por e-mail</button></fieldset></form>
 <form id="diary-code-form" hidden><label for="diary-code">Código recebido por e-mail</label><input id="diary-code" inputmode="numeric" autocomplete="one-time-code" pattern="[0-9]{6,8}" required><button type="submit">Entrar com código</button></form></div>
-<div id="diary-request" class="diary-panel" hidden><h3>Solicitar acesso</h3><p>E-mail validado: <strong id="diary-request-email"></strong></p><p id="diary-request-state"></p><form id="diary-request-form" hidden><label for="diary-request-name">Seu nome</label><input id="diary-request-name" autocomplete="name" minlength="2" maxlength="100" required><button type="submit">Solicitar aprovação de Gláucio</button></form><button type="button" id="diary-request-refresh" class="diary-secondary">Verificar aprovação</button><button type="button" id="diary-request-logout" class="diary-secondary">Sair</button></div><p role="status" aria-live="polite">Verificando seu acesso…</p><button type="button" id="diary-retry" hidden>Tentar novamente</button>
+<div id="diary-request" class="diary-panel" hidden><h3 id="request-title">Solicitar acesso</h3><p>E-mail validado: <strong id="diary-request-email"></strong></p><p id="diary-request-state"></p><form id="diary-request-form" hidden><label for="diary-request-name">Seu nome</label><input id="diary-request-name" autocomplete="name" minlength="2" maxlength="100" required><button type="submit">Solicitar aprovação de Gláucio</button></form><a id="guest-book" hidden style="display:inline-block;background:#205540;color:white;border-radius:12px;padding:14px;margin:10px 0" href="./album-vivo.html?v=9">Abrir Álbum Vivo</a><button type="button" id="diary-request-refresh" class="diary-secondary">Verificar aprovação</button><button type="button" id="diary-request-logout" class="diary-secondary">Sair</button></div><p role="status" aria-live="polite">Verificando seu acesso…</p><button type="button" id="diary-retry" hidden>Tentar novamente</button>
 <div id="diary-private" hidden><p id="storage-warning" hidden>Este navegador não salvou seu acesso. Abra o Diário em uma aba normal do Safari ou Chrome e permita que o site guarde dados.</p><div class="diary-panel"><p>Olá, <strong id="diary-name"></strong>!</p>
 <details id="manage-posts"><summary>Gerenciar publicações</summary>
 <p id="manage-info"></p><div id="manage-list"></div></details>
 <div id="manage-feedback" aria-live="polite"></div>
 <button type="button" id="diary-logout" class="diary-secondary">Sair do diário</button></div>
-<section id="diary-admin" class="diary-panel" hidden aria-labelledby="diary-admin-title"><h3 id="diary-admin-title">Administração de acessos</h3><p>Confira o nome e o e-mail antes de autorizar alguém. Apenas membros aprovados podem ver e publicar memórias.</p><button type="button" id="diary-admin-refresh" class="diary-secondary">Atualizar solicitações</button><div id="diary-admin-list"></div></section><div class="diary-panel"><h3>Compartilhar uma memória</h3><form id="diary-publish"><div class="diary-fields"><div><label for="diary-date">Data da memória</label><input id="diary-date" type="date" required></div><div><label for="diary-city">Cidade</label><input id="diary-city" type="text" maxlength="100" required placeholder="Ex.: Camerota"></div></div><label for="diary-story">Relato ou legenda</label><textarea id="diary-story" maxlength="12000" placeholder="Conte um pouco sobre esse momento…"></textarea><label for="diary-files">Selecionar fotos (até 20)</label><input id="diary-files" type="file" accept="image/*" multiple><p>As imagens serão comprimidas automaticamente. JPEG e PNG são recomendados.</p>
+<section id="diary-admin" class="diary-panel" hidden aria-labelledby="diary-admin-title"><h3 id="diary-admin-title">Administração de acessos</h3><p>Confira o nome e o e-mail antes de autorizar alguém. Convidados podem ver todas as memórias publicadas, curtir e comentar. Viajantes também podem publicar e baixar arquivos. Para mudar o perfil, revogue e aprove novamente.</p><button type="button" id="diary-admin-refresh" class="diary-secondary">Atualizar solicitações</button><div id="diary-admin-list"></div></section><div class="diary-panel"><h3>Compartilhar uma memória</h3><form id="diary-publish"><div class="diary-fields"><div><label for="diary-date">Data da memória</label><input id="diary-date" type="date" required></div><div><label for="diary-city">Cidade</label><input id="diary-city" type="text" maxlength="100" required placeholder="Ex.: Camerota"></div></div><label for="diary-story">Relato ou legenda</label><textarea id="diary-story" maxlength="12000" placeholder="Conte um pouco sobre esse momento…"></textarea><label for="diary-files">Selecionar fotos (até 20)</label><input id="diary-files" type="file" accept="image/*" multiple><p>As imagens serão comprimidas automaticamente. JPEG e PNG são recomendados.</p>
 <label for="diary-video">Selecionar vídeo (opcional)</label>
 <input id="diary-video" type="file" accept="video/mp4,video/quicktime,.mp4,.mov" aria-describedby="video-hint video-note">
 <p id="video-hint">Um vídeo MP4 ou MOV de até 40 MB, sem compressão automática. Para assistir em mais aparelhos, prefira MP4 com vídeo H.264.</p>
@@ -58,8 +58,9 @@
 const root=document.querySelector('#diario-bordo');
 if(root){
 const sb=createClient('https://gqjnschtbgwrkfcekugr.supabase.co','sb_publishable_XjIzytM8Vi_yG87PqWlyEw_K3nxrPys',{auth:{storageKey:'sansevero-diary-auth-v1',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
-const {videoLibrary,videoFormat}=await import('./diario-video.js?v=1');
+const {videoLibrary,videoFormat}=await import('./diario-video.js?v=2');
 const videos=videoLibrary(sb);
+const {conversar}=await import('./conversas.js?v=1');
 const bucket=sb.storage.from('diary-photos');
 const $=s=>root.querySelector(s);
 const element=(tag,text,cls)=>{const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;};
@@ -106,7 +107,7 @@ list.replaceChildren(element('p','Carregando publicações…'));
 for(const u of urls)URL.revokeObjectURL(u);urls=[];const gallery=$('#diary-gallery');gallery.replaceChildren(element('p','Carregando memórias…'));try{
 const posts=check(await sb.from('diary_posts').select('id,author_id,author_name,city,trip_date,story,photos,video_path,created_at').order('trip_date',{ascending:false}).order('created_at',{ascending:false}).limit(100));
 if(seq!==generation)return;gallery.replaceChildren();list.replaceChildren();const jobs=[];if(!posts.length)gallery.append(element('p','Ainda não há memórias. Seja o primeiro a publicar!'));
-for(const post of posts){if(seq!==generation)return;const card=element('article',undefined,'diary-panel');const date=new Date(post.trip_date+'T12:00:00Z').toLocaleDateString('pt-BR',{timeZone:'UTC'});card.append(element('h3',post.city+' · '+date),element('p','Por '+post.author_name));if(post.story)card.append(element('p',post.story,'diary-story'));const grid=element('div',undefined,'diary-grid');videos.attach(card,post);card.append(grid);gallery.append(card);
+for(const post of posts){if(seq!==generation)return;const card=element('article',undefined,'diary-panel');const date=new Date(post.trip_date+'T12:00:00Z').toLocaleDateString('pt-BR',{timeZone:'UTC'});card.append(element('h3',post.city+' · '+date),element('p','Por '+post.author_name));if(post.story)card.append(element('p',post.story,'diary-story'));const grid=element('div',undefined,'diary-grid');videos.attach(card,post);card.append(grid);gallery.append(card);conversar(card,sb,post,user.id);
 if(user&&(post.author_id===user.id||user.id===ADMIN_ID)){
  const row=element('section');
  row.append(element('p',post.author_name+' · '+post.city+' · '+date),element('p',(post.story||'').slice(0,90)+(post.story?.length>90?'…':'')+' · Fotos: '+(post.photos||[]).length+(post.video_path?' · 1 vídeo':'')));
@@ -132,27 +133,31 @@ if(!list.children.length)list.append(element('p','Nenhuma publicação disponív
 void (async()=>{for(const job of jobs){if(seq!==generation)return;await job();}})();
 }catch(e){if(seq===generation)list.replaceChildren(element('p','Use Atualizar galeria para tentar novamente.'));if(seq===generation)gallery.replaceChildren(element('p','Não foi possível carregar as memórias. Use Atualizar.'));}}
 async function showRequest(u,seq){
- const req=check(await sb.from('diary_access_requests').select('status,display_name').eq('user_id',u.id).maybeSingle());
+ const req=check(await sb.from('diary_access_requests').select('status,display_name,access_role,email').eq('user_id',u.id).maybeSingle());
  if(seq!==authGeneration)return;
  $('#diary-login').hidden=true;$('#diary-request').hidden=false;$('#diary-request-email').textContent=u.email||'';
  $('#diary-request-form').hidden=!!req;
- $('#diary-request-state').textContent=!req?'Informe seu nome e solicite a aprovação.':req.status==='pending'?'Sua solicitação foi enviada. Aguarde Gláucio aprovar e toque em Verificar aprovação.':req.status==='approved'?'Não foi possível confirmar sua autorização. Avise Gláucio.':req.status==='rejected'?'Solicitação recusada. Fale com Gláucio se precisar revisar o acesso.':'Seu acesso foi revogado. Fale com Gláucio.';
+ const guest=req?.status==='approved'&&req.access_role==='guest'&&req.email===u.email?.toLowerCase();
+ $('#guest-book').hidden=!guest;$('#diary-request-refresh').hidden=guest;
+ $('#request-title').textContent=guest?'Acesso de convidado':'Solicitar acesso';
+ $('#diary-request-state').textContent=guest?'Olá, '+req.display_name+'! Abra o álbum para acompanhar a viagem, curtir e comentar.':!req?'Informe seu nome e solicite a aprovação.':req.status==='pending'?'Sua solicitação foi enviada. Aguarde Gláucio aprovar e toque em Verificar aprovação.':req.status==='approved'?'Não foi possível confirmar sua autorização. Avise Gláucio.':req.status==='rejected'?'Solicitação recusada. Fale com Gláucio se precisar revisar o acesso.':'Seu acesso foi revogado. Fale com Gláucio.';
  status('');
 }
 async function refreshAdmin(){
  if(!member||user?.id!==ADMIN_ID)return;
  const seq=++adminGeneration,list=$('#diary-admin-list');list.replaceChildren(element('p','Carregando solicitações…'));
  try{
-  const requests=check(await sb.from('diary_access_requests').select('user_id,email,display_name,status,requested_at').order('requested_at',{ascending:false}).limit(200));
+  const requests=check(await sb.from('diary_access_requests').select('user_id,email,display_name,status,access_role,requested_at').order('requested_at',{ascending:false}).limit(200));
   if(seq!==adminGeneration||user?.id!==ADMIN_ID)return;
   list.replaceChildren();if(!requests.length)list.append(element('p','Nenhuma solicitação de acesso por enquanto.'));
   for(const req of requests){
-   const card=element('article',undefined,'diary-request-card');card.append(element('strong',req.display_name),element('p',req.email),element('p',states[req.status]||'Situação desconhecida'));
-   const actions=req.status==='pending'?[['Aprovar','approved'],['Recusar','rejected']]:req.status==='approved'?[['Revogar acesso','revoked']]:[['Aprovar novamente','approved']];
-   for(const [label,next] of actions){const b=button(label,async()=>{
-    if(user?.id!==ADMIN_ID||!member||!confirm(label+' para '+req.display_name+' ('+req.email+')?'))return;
+   const card=element('article',undefined,'diary-request-card');card.append(element('strong',req.display_name),element('p',req.email),element('p',(states[req.status]||'Situação desconhecida')+(req.status==='approved'?(req.access_role==='guest'?' · Convidado':' · Viajante'):'')));
+   const approve=[['Aprovar como convidado','approved','guest'],['Aprovar como viajante','approved','traveler']];
+   const actions=req.status==='approved'?[['Revogar acesso','revoked']]:req.status==='pending'?[...approve,['Recusar','rejected']]:approve;
+   for(const [label,next,role] of actions){const b=button(label,async()=>{
+    if(user?.id!==ADMIN_ID||!member||!confirm(label+' para '+req.display_name+' ('+req.email+')?'+(role==='guest'?' Poderá ver todas as memórias do álbum, curtir e comentar.':role==='traveler'?' Poderá também publicar e baixar arquivos.':'')))return;
     for(const x of card.querySelectorAll('button'))x.disabled=true;
-    try{check(await sb.from('diary_access_requests').update({status:next}).eq('user_id',req.user_id).eq('status',req.status).select('user_id').single());status('Acesso atualizado.');await refreshAdmin();}
+    try{check(await sb.from('diary_access_requests').update(role?{status:next,access_role:role}:{status:next}).eq('user_id',req.user_id).eq('status',req.status).select('user_id').single());status('Acesso atualizado.');await refreshAdmin();}
     catch{status('Não foi possível atualizar o acesso. Atualize a lista e tente novamente.');for(const x of card.querySelectorAll('button'))x.disabled=false;}
    },next!=='approved');card.append(b);}
    list.append(card);
