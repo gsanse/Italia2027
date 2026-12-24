@@ -5,13 +5,13 @@
 @media(max-width:720px){header strong{font-size:18px}header{font-size:14px;padding:15px 4vw}header strong:before{margin-right:6px;width:18px;height:12px}.cover{padding:30px 6vw;min-height:41svh}#gate{display:block;padding:0}#gate h2{font-size:32px}#gate .cta{width:100%}.tools button,.tools a{font-size:15px;padding:10px}.photos{gap:6px}.photos button:first-child:nth-last-child(odd){aspect-ratio:4/3}.kicker{font-size:11px}}
 @media print{header,footer,nav,.tools,dialog,#notice,#gate,.roots a{display:none!important}body{background:white;color:black}.cover,article,.roots{break-before:page}.cover{break-before:auto;print-color-adjust:exact}.cover:after{background:#0005}main{width:100%}.photos button,.photos button:first-child:nth-last-child(odd){break-inside:avoid;aspect-ratio:auto;background:white}.photos img{height:auto;max-height:65vh;object-fit:contain}.by,h2,h3{break-after:avoid}}
 </style></head>
-<body><header><strong>Sanseveros na Itália</strong><a href="./diario-bordo.html?v=8">Diário de Bordo ↗</a></header>
+<body><header><strong>Sanseveros na Itália</strong><a href="./diario-bordo.html?v=9">Diário de Bordo ↗</a></header>
 <section class="cover"><img src="./6403428afecdef8c3ef795d1_63c6c9bd8dfbc91cc4a9ab4d_Marina%2520di%2520Camerota%25201080.jpeg" alt="Marina di Camerota"><span class="kicker">Álbum vivo · 2026 — 2027</span><h1>De volta<br><i>às raízes</i></h1><span>Treze viajantes, três gerações.</span></section>
 <main><p id="notice" role="status">Abrindo o álbum…</p>
-<section id="gate" hidden><div><span class="kicker rust">Acesso privado</span><h2>Álbum da família</h2><p>Use o mesmo e-mail aprovado no Diário de Bordo. Se ainda não participa, <a href="./diario-bordo.html?v=8">solicite acesso no diário</a>.</p></div>
+<section id="gate" hidden><div><span class="kicker rust">Acesso privado</span><h2>Álbum da família</h2><p>Viajantes e convidados podem entrar com o e-mail aprovado por Gláucio. Se ainda não participa, <a href="./diario-bordo.html?v=9">solicite acesso no diário</a>.</p></div>
 <div><form id="login"><label for="email">Seu e-mail</label><div class="row"><input type="email" id="email" required autocomplete="email"><button class="cta">Receber código</button></div></form>
 <form id="verify" hidden><label for="otp">Código recebido por e-mail</label><div class="row"><input id="otp" required inputmode="numeric" pattern="[0-9]{6,8}" autocomplete="one-time-code"><button class="cta">Abrir álbum</button></div><button type="button" id="back">Trocar e-mail ou reenviar</button></form></div></section>
-<section id="book" hidden><div class="tools"><a class="cta" href="./diario-bordo.html?v=8">Publicar no diário</a><div class="row"><button id="reload">Atualizar</button><button id="print">Imprimir</button></div></div><nav id="timeline" aria-label="Capítulos"></nav><div id="pages"></div>
+<section id="book" hidden><div class="tools"><a class="cta" href="./diario-bordo.html?v=9">Publicar no diário</a><div class="row"><button id="reload">Atualizar</button><button id="print">Imprimir</button></div></div><nav id="timeline" aria-label="Capítulos"></nav><div id="pages"></div>
 <section class="roots" id="roots"><span class="kicker rust">História da família</span><h2>Camerota</h2><p class="story">De Alfonso Sansiviero a Raphael, de Raphael a Joaquim César Sansevero. Em Camerota, filhos e netos de Joaquim e Hilda voltam ao lugar onde começa este ramo da família.</p><p id="voices"></p><a href="./index.html#origens-camerota">Conhecer nossas origens no roteiro ↗</a></section></section>
 <button id="exit" hidden>Sair da conta</button></main><footer><a href="./index.html">Roteiro da viagem</a><a href="#">Voltar ao início ↑</a></footer>
 <dialog id="viewer" aria-label="Fotografia ampliada"><img id="large" alt=""><div class="row"><button id="prev" aria-label="Anterior">←</button><span id="counter"></span><button id="next" aria-label="Próxima">→</button><button id="close">Fechar</button></div></dialog>
@@ -21,8 +21,9 @@ const add=(parent,tag,text,cls)=>{const e=document.createElement(tag);if(text)e.
 try{
 const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm');
 const sb=createClient('https://gqjnschtbgwrkfcekugr.supabase.co','sb_publishable_XjIzytM8Vi_yG87PqWlyEw_K3nxrPys',{auth:{storageKey:'sansevero-diary-auth-v1',persistSession:true,autoRefreshToken:true,detectSessionInUrl:false}});
-const {videoLibrary,videoFormat}=await import('./diario-video.js?v=1');
+const {videoLibrary,videoFormat}=await import('./diario-video.js?v=2');
 const videos=videoLibrary(sb);
+const {conversar}=await import('./conversas.js?v=1');
 let version=0,signature='',pictures=[],position=0,mail='',observer,working=false;
 const read=async q=>{const r=await q;if(r.error)throw r.error;return r.data};
 function clear(){videos.clear();
@@ -51,7 +52,7 @@ async function show(i){
 $('prev').onclick=()=>show(position-1);$('next').onclick=()=>show(position+1);$('close').onclick=()=>$('viewer').close();
 $('viewer').onkeydown=e=>{if(e.key==='ArrowLeft')show(position-1);if(e.key==='ArrowRight')show(position+1)};
 let touch;$('large').ontouchstart=e=>touch=e.touches[0].clientX;$('large').ontouchend=e=>{const dx=e.changedTouches[0].clientX-touch;if(Math.abs(dx)>55)show(position-Math.sign(dx))};
-function render(rows){
+function render(rows,uid,guest){
  const groups=new Map();
  for(const r of rows){if(!groups.has(r.trip_date))groups.set(r.trip_date,[]);groups.get(r.trip_date).push(r)}
  observer=new IntersectionObserver(items=>{for(const i of items)if(i.isIntersecting){observer.unobserve(i.target);void fetchPhoto(i.target.picture)}},{rootMargin:'450px'});
@@ -69,7 +70,7 @@ function render(rows){
  const section=add(chapter,'section');section.id='memoria-'+post.id;
  add(section,'p',post.author_name+' · '+post.city,'by rust');
  if(post.story)add(section,'p',post.story,'story');
- videos.attach(section,post);
+ videos.attach(section,post,!guest);
  if(post.photos.length){
  const grid=add(section,'div','','photos');
  for(const path of post.photos){
@@ -78,6 +79,7 @@ function render(rows){
  btn.setAttribute('aria-label','Ampliar '+alt);btn.onclick=()=>show(index);
  btn.picture={btn,path,alt};pictures.push(btn.picture);observer.observe(btn);
  }}
+ conversar(section,sb,post,uid);
  if(/camerota/i.test(post.city+' '+post.story)){
  const a=add($('voices'),'a',post.author_name+' · '+fmt({day:'numeric',month:'long'}));a.href='#'+section.id;add($('voices'),'br');
  }
@@ -95,13 +97,17 @@ async function update(force=false){
  $('gate').hidden=true;
  const approved=await read(sb.from('diary_members').select('display_name').maybeSingle());
  if(v!==version)return;
- if(!approved){clear();say('Acesso ainda não autorizado. Consulte sua solicitação no Diário de Bordo.');return;}
+ const guest=approved?false:await read(sb.from('diary_access_requests').select('user_id').eq('user_id',session.user.id).eq('email',session.user.email.toLowerCase()).eq('status','approved').eq('access_role','guest').maybeSingle());
+ if(v!==version)return;
+ if(!approved&&!guest){clear();say('Acesso ainda não autorizado. Consulte sua solicitação no Diário de Bordo.');return;}
  let rows=[];
  for(let start=0;;start+=100){
  const batch=await read(sb.from('diary_posts').select('id,author_name,trip_date,city,story,photos,video_path,created_at').order('trip_date').order('created_at').order('id').range(start,start+99));
  if(v!==version)return;rows.push(...batch);if(batch.length<100)break;
  }
- const sig=JSON.stringify(rows);if(force||sig!==signature){clear();render(rows);signature=sig;$('book').hidden=false;}
+ $('print').hidden=!!guest;
+ document.querySelector('#book .tools a').hidden=!!guest;
+ const sig=JSON.stringify([session.user.id,!!guest,rows]);if(force||sig!==signature){clear();render(rows,session.user.id,!!guest);signature=sig;$('book').hidden=false;}
  say('');
  }catch{if(version===v)clear();say('Falha ao abrir o álbum. Confira sua conexão e recarregue a página.');}
  finally{working=false}
