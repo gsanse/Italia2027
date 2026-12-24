@@ -5,25 +5,25 @@
   "items": [
     {
       "id": "p29",
-      "title": "Antes do embarque · Seguro viagem do primeiro núcleo: os quatro bilhetes/certificados Visa/AIG foram emitidos. Falta concluir a validação documental da elegibilidade e conferir a vigência e a cobertura para as datas individuais de retorno; salvar os certificados e o contato da assistência.",
+      "title": "Antes do embarque · Seguro viagem: os quatro certificados Visa/AIG foram emitidos. Em 23/12, a elegibilidade documental de Gláucio, Malu e Miguel ainda não estava validada. Solicitar confirmação à Visa e guardar certificados, comprovantes e contatos de assistência offline.",
       "category": "Documentação",
       "status": "andamento"
     },
     {
       "id": "p44",
-      "title": "Antes do embarque · Testar a conectividade internacional do primeiro núcleo: GigSky adquirido para Gláucio; Nanda, Malu e Miguel têm plano Vivo com roaming de internet. Conferir cobertura, ativação e funcionamento de cada aparelho.",
+      "title": "Antes do embarque · Internet: GigSky de Gláucio adquirido (3 GB/15 dias); conferir instalação, cobertura e ativação na chegada à Itália. Conferir Vivo Travel individualmente para Nanda, Malu e Miguel, incluindo cobertura nos países de conexão, franquia e cobrança.",
       "category": "Documentação",
       "status": "andamento"
     },
     {
       "id": "p30",
-      "title": "Autorização internacional de viagem de Miguel emitida em 22/12/2026. Separar o documento junto ao passaporte para a viagem.",
+      "title": "Autorização internacional de viagem de Miguel resolvida; autorização no passaporte conferida e documento emitido. Levar os documentos pertinentes.",
       "category": "Documentação",
       "status": "resolvido"
     },
     {
       "id": "p43",
-      "title": "07/01 · Verificar a capacidade dos três porta-malas e distribuir as malas dos 11 viajantes. Priorizar bolsas compactas para o pernoite em Marina di Camerota.",
+      "title": "07/01 · Distribuir as bagagens dos 11 viajantes entre os três porta-malas; conferir espaço e organizar os volumes já previstos.",
       "category": "Transporte",
       "status": "pendente"
     },
@@ -59,7 +59,7 @@
     },
     {
       "id": "p17",
-      "title": "07/01 · Confirmar com a La casa di Filomena o andar e o acesso ao quarto de Joaquim e Hilda. A indicação de escadas no comprovante é do quarto de Giovanni.",
+      "title": "07/01 · La casa di Filomena: o comprovante de Perla menciona acesso aos andares superiores somente por escadas. Confirmar o andar do quarto de Joaquim e Hilda e possibilidade de térreo.",
       "category": "Hospedagem",
       "status": "pendente"
     },
@@ -89,7 +89,7 @@
     },
     {
       "id": "p41",
-      "title": "25/12 · Revisão final antes de sair: conferir transporte para Guarulhos, horários de apresentação, passaportes, autorização de viagem já emitida (levar via física e verificar formalidades aplicáveis), bagagens e cópias dos bilhetes para uso sem internet.",
+      "title": "25/12 · Preparativos da mala praticamente concluídos, segundo Gláucio em 23/12. Conferência final: transporte para Guarulhos, check-in dos voos quando disponível, horários de apresentação, passaportes, documentos, equipamentos, pesagem e cópias offline.",
       "category": "Transporte",
       "status": "pendente"
     },
@@ -101,13 +101,13 @@
     },
     {
       "id": "p24",
-      "title": "26/12 · Florença: hospedagem reconfirmada em 22/12, check-in online confirmado. Salvar as instruções de entrada em privado e separar €96 em espécie para a taxa municipal.",
+      "title": "26/12 · Florença: reserva reconfirmada e check-in online concluído. Resta guardar as instruções de entrada em privado e separar €96 em espécie para taxa municipal.",
       "category": "Hospedagem",
       "status": "pendente"
     },
     {
       "id": "p42",
-      "title": "26–30/12 · Os 12 ingressos de Florença já foram emitidos. Conferir se todos estão salvos para uso sem internet e levar os documentos para as tarifas de estudante, reduzida e gratuita.",
+      "title": "26–30/12 · Os 12 ingressos de Florença foram emitidos, organizados e seus códigos conferidos. Salvar offline nos aparelhos e levar documentos para as tarifas especiais.",
       "category": "Documentação",
       "status": "pendente"
     },
@@ -125,7 +125,7 @@
     },
     {
       "id": "p28",
-      "title": "30/12 · Conferir capacidade, horário e reserva do guarda-volumes na estação Firenze SMN para o período das 10h15 às 19h30.",
+      "title": "30/12 · KiPoint na plataforma 16 de Firenze SMN: horário conferido (07h–21h). Confirmar capacidade/reserva para deixar as malas às 09h45 e retirar às 19h30; sair da estação até 10h15 para o Museu Leonardo às 11h.",
       "category": "Transporte",
       "status": "pendente"
     },
@@ -143,7 +143,7 @@
     },
     {
       "id": "p31",
-      "title": "02/01 · Musei Reali às 13h. Para o primeiro grupo, há três entradas emitidas. Retirar a entrada gratuita de Miguel com o documento original. Reunir os comprovantes dos demais grupos.",
+      "title": "02/01 · Musei Reali às 13h. Três entradas do núcleo de Gláucio emitidas e conferidas. Retirar a gratuidade de Miguel com documento original e reunir comprovantes dos demais grupos. Recomenda-se chegar à bilheteria às 12h30.",
       "category": "Passeios",
       "status": "pendente"
     },
@@ -161,7 +161,7 @@
     },
     {
       "id": "p32",
-      "title": "06/01 · Coliseu. Levar os documentos de todos e conferir a elegibilidade para as duas tarifas reduzidas e as duas gratuidades. Os 12 ingressos já foram emitidos.",
+      "title": "06/01 · Coliseu: 12 ingressos emitidos. Os três do núcleo de Gláucio foram separados e auditados. Levar documentos das tarifas reduzidas e gratuidades; chegada recomendada às 08h30.",
       "category": "Documentação",
       "status": "pendente"
     },
@@ -197,9 +197,9 @@
     },
     {
       "id": "p14",
-      "title": "08/01 · Napolit’amo Hotel Medina, Nápoles. Confirmar nomes e camas nos dois quartos em nome de Giovanni. A hospedagem dos onze viajantes na cidade já está identificada.",
+      "title": "08/01 · Napolit’amo Hotel Medina: os dois quartos de Giovanni registram 2 adultos cada, totalizando 4. Ocupação confirmada. Apenas combinar, se desejado, cama de casal para o casal e duas de solteiro para os filhos.",
       "category": "Hospedagem",
-      "status": "pendente"
+      "status": "resolvido"
     },
     {
       "id": "p34",
@@ -271,6 +271,36 @@
       "id": "p45",
       "title": "22/12 · Planos de internet do primeiro núcleo definidos: GigSky adquirido e plano Vivo com roaming informado. A ativação e a cobertura serão conferidas antes do embarque.",
       "category": "Documentação",
+      "status": "resolvido"
+    },
+    {
+      "id": "p46",
+      "category": "Documentação",
+      "title": "Os quatro certificados de seguro viagem Visa/AIG foram emitidos. A validação documental de três viajantes é acompanhada separadamente.",
+      "status": "resolvido"
+    },
+    {
+      "id": "p47",
+      "category": "Passeios",
+      "title": "18 entradas do núcleo de Gláucio organizadas e auditadas: Uffizi (4), Leonardo (4), Accademia (4), Musei Reali (3) e Coliseu (3). Todos os 16 códigos QR foram lidos, incluindo o bilhete coletivo de Turim.",
+      "status": "resolvido"
+    },
+    {
+      "id": "p48",
+      "category": "Hospedagem",
+      "title": "26–30/12 · Residenza San Lorenzo Firenze: reserva reconfirmada em 22/12 para quatro pessoas e check-in online concluído.",
+      "status": "resolvido"
+    },
+    {
+      "id": "p49",
+      "category": "Transporte",
+      "title": "07 e 09/01 · 11 bilhetes confirmados em cada trecho Roma–Nápoles e Nápoles–Milão.",
+      "status": "resolvido"
+    },
+    {
+      "id": "p50",
+      "category": "Transporte",
+      "title": "26 e 30/12 · Trens Milano Centrale–Firenze SMN e retorno: quatro bilhetes conferidos em cada sentido.",
       "status": "resolvido"
     }
   ]
