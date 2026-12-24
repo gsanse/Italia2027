@@ -1,0 +1,11 @@
+{
+  "name": "Sanseveros na Itália",
+  "short_name": "Itália 2027",
+  "id": "./",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f3eb",
+  "theme_color": "#205540",
+  "lang": "pt-BR"
+}
