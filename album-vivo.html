@@ -8,7 +8,7 @@
 <body><header><strong>Sanseveros na Itália</strong><a href="./diario-bordo.html?v=9">Diário de Bordo ↗</a></header>
 <section class="cover"><img src="./6403428afecdef8c3ef795d1_63c6c9bd8dfbc91cc4a9ab4d_Marina%2520di%2520Camerota%25201080.jpeg" alt="Marina di Camerota"><span class="kicker">Álbum vivo · 2026 — 2027</span><h1>De volta<br><i>às raízes</i></h1><span>Treze viajantes, três gerações.</span></section>
 <main><p id="notice" role="status">Abrindo o álbum…</p>
-<section id="gate" hidden><div><span class="kicker rust">Acesso privado</span><h2>Álbum da família</h2><p>Viajantes e convidados podem entrar com o e-mail aprovado por Gláucio. Se ainda não participa, <a href="./diario-bordo.html?v=9">solicite acesso no diário</a>.</p></div>
+<section id="gate" hidden><div><span class="kicker rust">Acesso privado</span><h2>Álbum da família</h2><p>Informe seu e-mail para entrar ou se cadastrar. No primeiro acesso, depois de validar o código, você será encaminhado ao Diário para informar seu nome e pedir a aprovação de Gláucio.</p></div>
 <div><form id="login"><label for="email">Seu e-mail</label><div class="row"><input type="email" id="email" required autocomplete="email"><button class="cta">Receber código</button></div></form>
 <form id="verify" hidden><label for="otp">Código recebido por e-mail</label><div class="row"><input id="otp" required inputmode="numeric" pattern="[0-9]{6,8}" autocomplete="one-time-code"><button class="cta">Abrir álbum</button></div><button type="button" id="back">Trocar e-mail ou reenviar</button></form></div></section>
 <section id="book" hidden>
@@ -102,7 +102,10 @@ async function update(force=false){
  if(v!==version)return;
  const guest=approved?false:await read(sb.from('diary_access_requests').select('user_id').eq('user_id',session.user.id).eq('email',session.user.email.toLowerCase()).eq('status','approved').eq('access_role','guest').maybeSingle());
  if(v!==version)return;
- if(!approved&&!guest){clear();say('Acesso ainda não autorizado. Consulte sua solicitação no Diário de Bordo.');return;}
+ if(!approved&&!guest){
+  clear();say('Abrindo o Diário para solicitar ou verificar a aprovação de Gláucio…');
+  location.replace('./diario-bordo.html?v=9');return;
+ }
  let rows=[];
  for(let start=0;;start+=100){
  const batch=await read(sb.from('diary_posts').select('id,author_name,trip_date,city,story,photos,video_path,created_at').order('trip_date').order('created_at').order('id').range(start,start+99));
@@ -116,7 +119,7 @@ async function update(force=false){
  finally{working=false}
 }
 $('login').onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;mail=$('email').value.trim().toLowerCase();
-try{await read(sb.auth.signInWithOtp({email:mail,options:{shouldCreateUser:false}}));$('login').hidden=true;$('verify').hidden=false;$('otp').focus();say('Confira seu e-mail.')}catch{say('Confira o e-mail e tente novamente. Para se cadastrar, abra o diário.')}finally{b.disabled=false}};
+try{await read(sb.auth.signInWithOtp({email:mail,options:{shouldCreateUser:true,emailRedirectTo:new URL('./diario-bordo.html',location.href).href}}));$('login').hidden=true;$('verify').hidden=false;$('otp').focus();say('Confira sua caixa de entrada e o spam. Digite o código mais recente.')}catch(err){say(err.status===429?'Aguarde alguns minutos antes de pedir outro código.':err.code==='otp_disabled'?'O cadastro por e-mail está indisponível. Avise Gláucio.':'Não foi possível enviar o código. Confira o e-mail e sua conexão e tente novamente.')}finally{b.disabled=false}};
 $('back').onclick=()=>{$('login').hidden=false;$('verify').hidden=true;$('otp').value='';say('')};
 $('verify').onsubmit=async e=>{e.preventDefault();const b=e.submitter;b.disabled=true;if(navigator.standalone||window.matchMedia('(display-mode: standalone)').matches)navigator.storage?.persist?.().catch(()=>{});try{await read(sb.auth.verifyOtp({email:mail,token:$('otp').value.trim(),type:'email'}));$('back').click();await update()}catch{say('Código inválido ou expirado. Solicite outro.')}finally{b.disabled=false}};
 $('exit').onclick=async()=>{clear();try{await read(sb.auth.signOut({scope:'local'}));await update()}catch{say('Não foi possível sair. Tente novamente.')}};
